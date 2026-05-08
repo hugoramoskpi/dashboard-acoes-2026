@@ -25,6 +25,20 @@ Single-file app (`app.py`). Execution flows top-to-bottom on every Streamlit rer
 3. **Per-ticker tabs** — metrics (`st.metric`), Plotly price+MA chart, last-10-rows table
 4. **Comparative chart** — normalised return `(Close / Close.iloc[0] - 1) * 100` for all 3 tickers on one figure
 
+## GitHub repository
+
+Repo: **https://github.com/hugoramoskpi/dashboard-acoes-2026**
+
+Auto-push is configured via `.claude/settings.json` + `.claude/auto-push.ps1`. After every `Write` or `Edit` tool call, a `PostToolUse` hook runs the script which:
+- Stages `app.py`, `requirements.txt`, `README.md`, `CLAUDE.md`, `.gitignore`
+- Skips if nothing changed
+- Commits with message `auto: YYYY-MM-DD HH:mm` and pushes to `origin master`
+
+To push files not covered by the hook (e.g. new files), run manually:
+```powershell
+git add <file>; git commit -m "message"; git push
+```
+
 ## Key gotchas
 
 - **B3 tickers** require the `.SA` suffix in yfinance (e.g. `PETR4.SA`). The sidebar hint reminds users.
